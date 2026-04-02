@@ -1,14 +1,19 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Fuel, Info, Settings, Phone, Menu, X, User } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { auth } from '../firebase';
-import { useAuthState } from 'react-firebase-hooks/auth';
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
-  const [user] = useAuthState(auth);
+  const [user, setUser] = useState<any>(null);
+
+  useEffect(() => {
+    return auth.onAuthStateChanged((u: any) => {
+      setUser(u);
+    });
+  }, []);
 
   const navItems = [
     { name: 'Home', path: '/', icon: Fuel },

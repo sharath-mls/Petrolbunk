@@ -1,8 +1,19 @@
 import { useState, useEffect } from 'react';
-import { auth, db } from '../firebase';
-import { signInWithPopup, GoogleAuthProvider, signOut } from 'firebase/auth';
-import { useAuthState } from 'react-firebase-hooks/auth';
-import { collection, onSnapshot, doc, updateDoc, addDoc, query, orderBy, deleteDoc } from 'firebase/firestore';
+import { 
+  auth, 
+  db, 
+  signInWithPopup, 
+  GoogleAuthProvider, 
+  signOut,
+  collection, 
+  onSnapshot, 
+  doc, 
+  updateDoc, 
+  addDoc, 
+  query, 
+  orderBy, 
+  deleteDoc 
+} from '../firebase';
 import { FuelPrice, StationInfo, ContactSubmission, Service } from '../types';
 import { motion } from 'motion/react';
 import { LogIn, LogOut, Fuel, Info, MessageSquare, Plus, Trash2, Save, Database, CheckCircle2 } from 'lucide-react';
@@ -10,7 +21,13 @@ import { LogIn, LogOut, Fuel, Info, MessageSquare, Plus, Trash2, Save, Database,
 const ADMIN_EMAIL = 'sharath@metromindz.com';
 
 export default function Admin() {
-  const [user] = useAuthState(auth);
+  const [user, setUser] = useState<any>(null);
+
+  useEffect(() => {
+    return auth.onAuthStateChanged((u: any) => {
+      setUser(u);
+    });
+  }, []);
   const [prices, setPrices] = useState<FuelPrice[]>([]);
   const [submissions, setSubmissions] = useState<ContactSubmission[]>([]);
   const [stationInfo, setStationInfo] = useState<StationInfo | null>(null);

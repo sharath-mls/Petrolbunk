@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
-import { collection, onSnapshot, query, orderBy } from 'firebase/firestore';
-import { db } from '../firebase';
+import { db, collection, onSnapshot, query, orderBy } from '../firebase';
 import { FuelPrice, Service } from '../types';
 import { motion } from 'motion/react';
 import { Fuel, Zap, ShieldCheck, Clock, ArrowRight, MapPin, Phone } from 'lucide-react';

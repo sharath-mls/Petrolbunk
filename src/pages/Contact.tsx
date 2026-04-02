@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import { collection, addDoc } from 'firebase/firestore';
-import { db } from '../firebase';
+import { db, collection, addDoc } from '../firebase';
 import { motion } from 'motion/react';
 import { Send, Phone, Mail, MapPin, Clock, CheckCircle2 } from 'lucide-react';
 

@@ -1,8 +1,32 @@
-import { initializeApp } from 'firebase/app';
-import { getAuth } from 'firebase/auth';
-import { getFirestore } from 'firebase/firestore';
-import firebaseConfig from '../firebase-applet-config.json';
+import { 
+  mockAuth, 
+  mockDb, 
+  mockSignInWithPopup, 
+  mockSignOut, 
+  mockCollection, 
+  mockDoc, 
+  mockQuery, 
+  mockOrderBy, 
+  mockOnSnapshot, 
+  mockAddDoc, 
+  mockUpdateDoc, 
+  mockDeleteDoc 
+} from './mockFirebase';
 
-const app = initializeApp(firebaseConfig);
-export const auth = getAuth(app);
-export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+export const auth = mockAuth;
+export const db = mockDb;
+
+// Export mock versions of Firestore functions
+export const collection = mockCollection;
+export const doc = mockDoc;
+export const query = mockQuery;
+export const orderBy = mockOrderBy;
+export const onSnapshot = mockOnSnapshot;
+export const addDoc = mockAddDoc;
+export const updateDoc = mockUpdateDoc;
+export const deleteDoc = mockDeleteDoc;
+
+// Export mock versions of Auth functions
+export const signInWithPopup = mockSignInWithPopup;
+export const signOut = mockSignOut;
+export class GoogleAuthProvider {}

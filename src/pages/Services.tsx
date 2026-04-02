@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
-import { collection, onSnapshot, query } from 'firebase/firestore';
-import { db } from '../firebase';
+import { db, collection, onSnapshot, query } from '../firebase';
 import { Service } from '../types';
 import { motion } from 'motion/react';
 import { Fuel, Zap, Droplets, Wind, ShoppingCart, Coffee, Car, ShieldCheck } from 'lucide-react';
