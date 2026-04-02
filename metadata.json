@@ -1,0 +1,7 @@
+{
+  "name": "Remix: FuelFlow - Modern Petrol Station Portal",
+  "description": "A professional web presence for petrol stations featuring real-time fuel pricing, service showcases, and an admin dashboard for management.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}

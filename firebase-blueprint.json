@@ -1,0 +1,70 @@
+{
+  "entities": {
+    "FuelPrice": {
+      "title": "Fuel Price",
+      "description": "Current price of a specific fuel type",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "description": "e.g., Petrol, Diesel, EV" },
+        "price": { "type": "number", "description": "Price per unit" },
+        "lastUpdated": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "price", "lastUpdated"]
+    },
+    "StationInfo": {
+      "title": "Station Info",
+      "description": "General information about the petrol bunk",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "affiliation": { "type": "string" },
+        "address": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "googleMapsUrl": { "type": "string" }
+      },
+      "required": ["name", "affiliation", "address", "phone", "email"]
+    },
+    "Service": {
+      "title": "Service",
+      "description": "A service offered by the petrol bunk",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "icon": { "type": "string", "description": "Lucide icon name" }
+      },
+      "required": ["title", "description", "icon"]
+    },
+    "ContactSubmission": {
+      "title": "Contact Submission",
+      "description": "Feedback or inquiry from a customer",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "message": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "message", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/fuelPrices/{fuelId}": {
+      "schema": "FuelPrice",
+      "description": "Collection of fuel prices"
+    },
+    "/stationInfo/main": {
+      "schema": "StationInfo",
+      "description": "Main station information"
+    },
+    "/services/{serviceId}": {
+      "schema": "Service",
+      "description": "Collection of services"
+    },
+    "/contactSubmissions/{submissionId}": {
+      "schema": "ContactSubmission",
+      "description": "Customer feedback and inquiries"
+    }
+  }
+}
